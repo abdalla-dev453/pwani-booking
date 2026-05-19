@@ -1,0 +1,217 @@
+{
+  "listings": [
+    {
+      "id": 1,
+      "title": "Diani Beach Resort",
+      "location": "Diani Beach",
+      "category": "Resort",
+      "price": 12000,
+      "rating": 4.8,
+      "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+      "description": "Luxury beachfront resort with ocean views and modern amenities.",
+      "amenities": [
+        "WiFi",
+        "Swimming Pool",
+        "Breakfast Included",
+        "Ocean View",
+        "Airport Transfer"
+      ]
+    },
+
+    {
+      "id": 2,
+      "title": "Wasini Dolphin Tour",
+      "location": "Wasini Island",
+      "category": "Boat Trip",
+      "price": 8500,
+      "rating": 4.7,
+      "image": "https://images.unsplash.com/photo-1493558103817-58b2924bce98",
+      "description": "Enjoy a full-day dolphin watching and snorkeling adventure.",
+      "amenities": [
+        "Boat Ride",
+        "Lunch",
+        "Tour Guide",
+        "Snorkeling Gear"
+      ]
+    },
+
+    {
+      "id": 3,
+      "title": "Shimba Hills Safari",
+      "location": "Shimba Hills",
+      "category": "Safari",
+      "price": 15000,
+      "rating": 4.9,
+      "image": "https://images.unsplash.com/photo-1516426122078-c23e76319801",
+      "description": "Wildlife safari experience with breathtaking landscapes.",
+      "amenities": [
+        "Game Drive",
+        "Lunch",
+        "Professional Guide",
+        "Photography Spots"
+      ]
+    },
+
+    {
+      "id": 4,
+      "title": "Tiwi Luxury Villas",
+      "location": "Tiwi Beach",
+      "category": "Villa",
+      "price": 22000,
+      "rating": 4.8,
+      "image": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
+      "description": "Private villas with infinity pools and beach access.",
+      "amenities": [
+        "Private Pool",
+        "Chef Service",
+        "WiFi",
+        "Ocean View"
+      ]
+    },
+
+    {
+      "id": 5,
+      "title": "Funzi Island Excursion",
+      "location": "Funzi Island",
+      "category": "Boat Trip",
+      "price": 11000,
+      "rating": 4.6,
+      "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
+      "description": "Relaxing mangrove tours and island exploration.",
+      "amenities": [
+        "Boat Ride",
+        "Lunch",
+        "Fishing",
+        "Mangrove Tour"
+      ]
+    },
+
+    {
+      "id": 6,
+      "title": "Colobus Conservation Tour",
+      "location": "Diani",
+      "category": "Eco Tour",
+      "price": 5000,
+      "rating": 4.4,
+      "image": "https://images.unsplash.com/photo-1472396961693-142e6e269027",
+      "description": "Educational eco-tour focused on wildlife conservation.",
+      "amenities": [
+        "Tour Guide",
+        "Wildlife Viewing",
+        "Photography"
+      ]
+    },
+
+    {
+      "id": 7,
+      "title": "Chale Island Paradise",
+      "location": "Chale Island",
+      "category": "Resort",
+      "price": 30000,
+      "rating": 5.0,
+      "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+      "description": "Exclusive island getaway with premium luxury services.",
+      "amenities": [
+        "Private Beach",
+        "Spa",
+        "Luxury Suites",
+        "Fine Dining"
+      ]
+    },
+
+    {
+      "id": 8,
+      "title": "Kisite Marine Park Snorkeling",
+      "location": "Kisite",
+      "category": "Snorkeling",
+      "price": 9500,
+      "rating": 4.7,
+      "image": "https://images.unsplash.com/photo-1544551763-46a013bb70d5",
+      "description": "Discover vibrant coral reefs and marine life.",
+      "amenities": [
+        "Snorkeling Gear",
+        "Boat Transfer",
+        "Lunch",
+        "Marine Guide"
+      ]
+    },
+
+    {
+      "id": 9,
+      "title": "Nyali Executive Apartments",
+      "location": "Nyali",
+      "category": "Apartment",
+      "price": 14000,
+      "rating": 4.5,
+      "image": "https://images.unsplash.com/photo-1494526585095-c41746248156",
+      "description": "Modern serviced apartments near the beach.",
+      "amenities": [
+        "WiFi",
+        "Kitchen",
+        "Parking",
+        "Gym"
+      ]
+    },
+
+    {
+      "id": 10,
+      "title": "Watamu Turtle Bay Resort",
+      "location": "Watamu",
+      "category": "Resort",
+      "price": 26000,
+      "rating": 4.9,
+      "image": "https://images.unsplash.com/photo-1519046904884-53103b34b206",
+      "description": "Beach resort famous for turtle conservation and luxury stays.",
+      "amenities": [
+        "Beach Access",
+        "Pool",
+        "WiFi",
+        "Restaurant"
+      ]
+    },
+
+    {
+      "id": 11,
+      "title": "Malindi Historical Tour",
+      "location": "Malindi",
+      "category": "Cultural Tour",
+      "price": 6500,
+      "rating": 4.3,
+      "image": "https://images.unsplash.com/photo-1469474968028-56623f02e42e",
+      "description": "Explore Swahili history and Portuguese landmarks.",
+      "amenities": [
+        "Tour Guide",
+        "Museum Access",
+        "Transport"
+      ]
+    },
+
+    {
+      "id": 12,
+      "title": "Mombasa Sunset Cruise",
+      "location": "Mombasa",
+      "category": "Cruise",
+      "price": 18000,
+      "rating": 4.8,
+      "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21",
+      "description": "Romantic sunset cruise with dinner and entertainment.",
+      "amenities": [
+        "Dinner",
+        "Live Music",
+        "Cocktails",
+        "Ocean Cruise"
+      ]
+    }
+  ],
+
+  "bookings": [],
+
+  "users": [
+    {
+      "id": 1,
+      "name": "Abdalla Msema",
+      "email": "abdalla@example.com",
+      "password": "123456"
+    }
+  ]
+}
