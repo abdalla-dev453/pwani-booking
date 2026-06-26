@@ -44,7 +44,7 @@ export default function ListingDetailPage() {
           await getListingById(id);
 
         setListing(data);
-      } catch (err) {
+      } catch {
         setError(
           "Failed to load listing."
         );

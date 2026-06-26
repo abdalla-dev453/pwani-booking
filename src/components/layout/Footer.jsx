@@ -5,6 +5,8 @@ export default function Footer() {
         
         <div>
           <h2 className="text-2xl font-bold mb-4">
+        <span><img src="./logo.jpeg" alt="" className="rounded-xl h-12 w-12 flex flex-start" /></span>
+
             Pwani Booking
           </h2>
 

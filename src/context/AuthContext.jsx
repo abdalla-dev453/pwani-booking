@@ -1,24 +1,20 @@
 import {
-  createContext,
-  useContext,
-  useEffect,
   useState,
 } from "react";
 
-const AuthContext = createContext();
+import AuthContext from "./authContextValue";
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-
-  // Restore session
-  useEffect(() => {
+  const [user, setUser] = useState(() => {
     const savedUser =
       localStorage.getItem("pwaniUser");
 
     if (savedUser) {
-      setUser(JSON.parse(savedUser));
+      return JSON.parse(savedUser);
     }
-  }, []);
+
+    return null;
+  });
 
   // Login
   const login = (email, password) => {
@@ -26,6 +22,7 @@ export function AuthProvider({ children }) {
       id: 1,
       name: "Abdalla Msema",
       email,
+      password,
     };
 
     setUser(fakeUser);
@@ -42,6 +39,7 @@ export function AuthProvider({ children }) {
       id: 1,
       name,
       email,
+      password,
     };
 
     setUser(fakeUser);
@@ -71,8 +69,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  return useContext(AuthContext);
 }

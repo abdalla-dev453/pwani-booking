@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 
@@ -32,22 +32,22 @@ const BookingPage = () => {
 
   const [step, setStep] = useState(0);
 
-  const [form, setForm] = useState({
-    checkIn: "",
-    checkOut: "",
-    guests: 1,
-    name: "",
-    email: "",
-    phone: "",
-  });
-
-  //restore saved booking
-  useEffect(() => {
+  const [form, setForm] = useState(() => {
     const saved = localStorage.getItem("booking");
+
     if (saved) {
-      setForm(JSON.parse(saved));
+      return JSON.parse(saved);
     }
-  }, []);
+
+    return {
+      checkIn: "",
+      checkOut: "",
+      guests: 1,
+      name: "",
+      email: "",
+      phone: "",
+    };
+  });
 
   //persist booking
   useEffect(() => {
@@ -97,7 +97,7 @@ const BookingPage = () => {
     localStorage.removeItem("booking");
 
     navigate("/booking/confirm");
-  } catch (err) {
+  } catch {
     alert(
       "Booking failed. Please try again."
     );

@@ -1,22 +1,13 @@
-import { useEffect, useState } from "react";
-
-import {
-  getAllListings,
-} from "../services/listingService";
-
+import { useEffect, useMemo, useState } from "react";
+import { getAllListings } from "../services/listingService";
 import ListingCard from "../components/shared/ListingCard";
 import FilterPanel from "../components/shared/FilterPanel";
 import EmptyState from "../components/shared/EmptyState";
 import Loader from "../components/ui/Loader";
 
-export default function ListingsPage() {
+const ListingsPage = () => {
   const [listings, setListings] = useState([]);
-
-  const [filteredListings, setFilteredListings] =
-    useState([]);
-
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
 
   const [filters, setFilters] = useState({
@@ -26,72 +17,80 @@ export default function ListingsPage() {
     maxPrice: "",
   });
 
-  // Fetch listings
+  // Fetch listings safely
   useEffect(() => {
+    let isMounted = true;
+
     const fetchListings = async () => {
       try {
         setLoading(true);
-
+        setError("");
         const data = await getAllListings();
 
-        setListings(data);
+        if (!isMounted) return;
 
-        setFilteredListings(data);
+        // Defensive Check: Ensure the data format is truly a loopable array
+        if (Array.isArray(data)) {
+          setListings(data);
+        } else {
+          console.error("API response is not an array:", data);
+          setError("Received unexpected format from listings server.");
+        }
       } catch (err) {
-        setError(
-          "Failed to load listings."
-        );
+        if (!isMounted) return;
+        console.error("Listings fetch intercept caught an error:", err);
+        setError("Failed to load listings. Please verify your connection.");
       } finally {
-        setLoading(false);
+        if (isMounted) setLoading(false);
       }
     };
 
     fetchListings();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
-  // Filtering
-  useEffect(() => {
-    const filtered = listings.filter((listing) => {
+  // Safe Defensively-Chained Filtering Layout [1]
+  const filteredListings = useMemo(() => {
+    // Return early if state falls back out of array format
+    if (!Array.isArray(listings)) return [];
 
-      const matchesSearch =
-        listing.title
-          .toLowerCase()
-          .includes(filters.search.toLowerCase());
+    return listings.filter((listing) => {
+      if (!listing) return false;
+
+      // Optional chaining (?.) and default fallbacks prevents undefined property crashes [1]
+      const listingTitle = listing.title || "";
+      const matchesSearch = listingTitle
+        .toLowerCase()
+        .includes((filters.search || "").toLowerCase());
 
       const matchesCategory =
         !filters.category ||
         listing.category === filters.category;
 
+      // Parse price to numeric safely, fallback to 0 if absent
+      const listingPrice = Number(listing.price) || 0;
+
       const matchesMin =
         !filters.minPrice ||
-        listing.price >= Number(filters.minPrice);
+        listingPrice >= Number(filters.minPrice);
 
       const matchesMax =
         !filters.maxPrice ||
-        listing.price <= Number(filters.maxPrice);
+        listingPrice <= Number(filters.maxPrice);
 
-      return (
-        matchesSearch &&
-        matchesCategory &&
-        matchesMin &&
-        matchesMax
-      );
+      return matchesSearch && matchesCategory && matchesMin && matchesMax;
     });
-
-    setFilteredListings(filtered);
   }, [filters, listings]);
 
   return (
     <div className="bg-gray-50 min-h-screen">
-      
       {/* Hero */}
       <section className="bg-deep text-white py-20">
         <div className="max-w-7xl mx-auto px-4">
-          
-          <h1 className="text-5xl font-bold mb-4">
-            Explore Experiences
-          </h1>
-
+          <h1 className="text-5xl font-bold mb-4">Explore Experiences</h1>
           <p className="text-gray-300 text-lg">
             Discover unforgettable coastal adventures.
           </p>
@@ -100,53 +99,45 @@ export default function ListingsPage() {
 
       {/* Content */}
       <section className="max-w-7xl mx-auto px-4 py-16">
-        
-        <FilterPanel
-          filters={filters}
-          setFilters={setFilters}
-        />
+        <FilterPanel filters={filters} setFilters={setFilters} />
 
-        {/* Loading */}
+        {/* Loading Spinner Area */}
         {loading && <Loader />}
 
-        {/* Error */}
-        {error && (
-          <div className="bg-red-100 text-red-500 p-4 rounded-2xl">
-            {error}
+        {/* Error Notification Alert Block */}
+        {!loading && error && (
+          <div className="bg-red-50 border border-red-200 text-red-600 p-5 rounded-2xl mb-8 font-medium shadow-sm">
+            <p className="flex items-center gap-2">
+              <span>#</span> {error}
+            </p>
           </div>
         )}
 
-        {/* Empty */}
-        {!loading &&
-          !error &&
-          filteredListings.length === 0 && (
-            <EmptyState
-              message="No listings found."
-            />
-          )}
+        {/* Empty Result Feedback State */}
+        {!loading && !error && filteredListings.length === 0 && (
+          <EmptyState message="No listings found matching your criteria." />
+        )}
 
-        {/* Grid */}
-        {!loading &&
-          !error &&
-          filteredListings.length > 0 && (
-            <>
-              <div className="mb-8">
-                <p className="text-gray-500">
-                  {filteredListings.length} listings found
-                </p>
-              </div>
+        {/* Active Item Grid Render Display */}
+        {!loading && !error && filteredListings.length > 0 && (
+          <>
+            <div className="mb-8">
+              <p className="text-gray-500 font-medium">
+                {filteredListings.length} experience
+                {filteredListings.length === 1 ? "" : "s"} found
+              </p>
+            </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {filteredListings.map((listing) => (
-                  <ListingCard
-                    key={listing.id}
-                    listing={listing}
-                  />
-                ))}
-              </div>
-            </>
-          )}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filteredListings.map((listing) => (
+                <ListingCard key={listing.id || listing._id} listing={listing} />
+              ))}
+            </div>
+          </>
+        )}
       </section>
     </div>
   );
-}
+};
+
+export default ListingsPage;

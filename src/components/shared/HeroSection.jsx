@@ -1,4 +1,3 @@
-import { section } from 'framer-motion/client';
 import Button  from '../ui/Button';
 import { Link } from 'react-router-dom';
 

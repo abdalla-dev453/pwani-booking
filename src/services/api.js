@@ -3,7 +3,6 @@ import axios from "axios";
 const api = axios.create({
   baseURL:
    "http://localhost:5000",
-  timeout: 10000,
 
   headers: {
     "Content-Type": "application/json",
@@ -15,9 +14,9 @@ api.interceptors.request.use((config) => {
   const user =
     JSON.parse(localStorage.getItem("pwaniUser"));
 
-  if (user) {
+  if (user && user.token) {
     config.headers.Authorization =
-      `Bearer fake-jwt-token`;
+      `Bearer ${user.token}`;
   }
 
   return config;
