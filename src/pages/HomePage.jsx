@@ -1,8 +1,15 @@
 import { useState } from "react";
-import { FaCheckCircle, FaLightningBolt, FaUmbrellaBeach, FaStar, FaArrowRight, FaQuoteLeft } from "react-icons/fa";
+// import { FaCheckCircle, FaStar, FaQuoteLeft } from "react-icons/fa";
+// import { FaArrowRight } from "react-icons/fa6";
+// import { FiLightningBolt } from "react-icons/fi";
 import HeroSection from "../components/shared/HeroSection";
 import SearchBar from "../components/shared/SearchBar";
 import ListingCard from "../components/shared/ListingCard";
+// import { FaUmbrellaBeach } from "react-icons/fa"; 
+import { FaCheckCircle, FaStar, FaQuoteLeft, FaArrowRight } from "react-icons/fa";
+import { FiZap } from "react-icons/fi";
+import { TbBeach } from "react-icons/tb";
+
 
 import listings from "../data/listings";
 
@@ -29,6 +36,7 @@ export default function HomePage() {
     { name: "John Kiprop", role: "Head of Guest Experience", initial: "J", bio: "Ensuring your resort check-ins are smooth and verified." },
     { name: "Fatma Omondi", role: "Local Guide Coordinator", initial: "F", bio: "Connecting travelers with authentic local community experts." }
   ];
+
 
   return (
     <div className="bg-gray-50/50 min-h-screen overflow-x-hidden">
@@ -103,7 +111,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Why Choose Us Section */}
+            {/* Why Choose Us Section */}
       <section className="bg-white py-24 border-y border-gray-100">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16 space-y-3">
@@ -131,7 +139,8 @@ export default function HomePage() {
 
             <div className="bg-gray-50/60 border border-gray-100/50 rounded-3xl p-8 hover:shadow-card transition-all duration-300">
               <div className="w-12 h-12 bg-emerald-100 text-emerald-800 rounded-2xl flex items-center justify-center text-lg mb-6">
-                <FaLightningBolt />
+                {/* FIXED: Changed from FiLightningBolt to FiZap */}
+                <FiZap /> 
               </div>
               <h3 className="text-xl font-bold mb-3 text-gray-900">Instant Booking</h3>
               <p className="text-gray-600 text-sm leading-relaxed">
@@ -141,7 +150,8 @@ export default function HomePage() {
 
             <div className="bg-gray-50/60 border border-gray-100/50 rounded-3xl p-8 hover:shadow-card transition-all duration-300">
               <div className="w-12 h-12 bg-amber-100 text-amber-800 rounded-2xl flex items-center justify-center text-lg mb-6">
-                <FaUmbrellaBeach />
+                {/* FIXED: Changed from FaUmbrellaBeach to TbBeach */}
+                <TbBeach />
               </div>
               <h3 className="text-xl font-bold mb-3 text-gray-900">Local Experiences</h3>
               <p className="text-gray-600 text-sm leading-relaxed">

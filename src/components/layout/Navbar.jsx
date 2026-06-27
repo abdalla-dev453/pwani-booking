@@ -32,11 +32,11 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         
         {/* Logo Branding */}
-        <Link to="/" className="flex items-center space-x-2 group">
-          <div className="w-9 h-9 bg-ocean rounded-xl flex items-center justify-center text-white font-black text-lg shadow-sm">
+        <Link to="/" className="flex items-center space-x-2 group bg-ocean px-4 py-2 rounded-3xl">
+          <div className="w-9 h-9 bg-white rounded-xl flex items-center justify-center text-red-800 font-black text-lg shadow-sm">
             T
           </div>
-          <span className="text-xl font-black tracking-tight text-gray-900">
+          <span className="text-2xl font-black tracking-tight text-gray-900">
             TravelLease
           </span>
         </Link>
@@ -50,7 +50,7 @@ const Navbar = () => {
                 to={link.path}
                 end={link.path === "/"}
                 className={({ isActive }) =>
-                  `text-sm font-medium relative py-2 transition-colors duration-200 ${
+                  `text-md font-medium relative py-2 transition-colors duration-200 ${
                     isActive ? "text-ocean font-semibold" : "text-gray-500 hover:text-gray-900"
                   }`
                 }
